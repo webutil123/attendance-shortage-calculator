@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Shortage Calculator</title>
+    <meta name="description" content="Attendance shortage calculator to check whether you meet required attendance percentage and find how many classes you need to attend.">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 420px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            margin-top: 10px;
+            display: block;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        hr {
+            margin: 20px 0;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Attendance Shortage Calculator</h1>
+
+    <label>Total Classes Conducted</label>
+    <input type="number" id="total" min="1" placeholder="e.g. 120">
+
+    <label>Classes Attended</label>
+    <input type="number" id="attended" min="0" placeholder="e.g. 85">
+
+    <label>Required Attendance (%)</label>
+    <input type="number" id="required" value="75">
+
+    <button onclick="calculateAttendance()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <hr>
+
+    <h2>How This Calculator Works</h2>
+    <p>
+        This attendance shortage calculator helps students check whether they
+        meet the minimum attendance percentage required by their college or university.
+    </p>
+    <p>
+        Enter the total number of classes conducted, the number of classes you attended,
+        and the required attendance percentage (usually 75%).
+    </p>
+    <p>
+        If your attendance is below the required percentage, the calculator shows
+        how many upcoming classes you must attend continuously to reach the required attendance.
+    </p>
+
+    <h2>Why Attendance Matters</h2>
+    <p>
+        Many colleges do not allow students with attendance shortage to write exams.
+        This tool helps you plan your attendance and avoid last-minute problems.
+    </p>
+</div>
+
+<script>
+function calculateAttendance() {
+    let total = parseInt(document.getElementById("total").value);
+    let attended = parseInt(document.getElementById("attended").value);
+    let required = parseInt(document.getElementById("required").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(total) || isNaN(attended) || isNaN(required) || total <= 0 || attended < 0 || attended > total) {
+        result.innerText = "❌ Please enter valid numbers.";
+        return;
+    }
+
+    let percentage = (attended / total) * 100;
+
+    if (percentage >= required) {
+        result.innerText =
+            "✅ No shortage! Your attendance is " + percentage.toFixed(2) + "%.";
+    } else {
+        let extra = 0;
+        while (((attended + extra) / (total + extra)) * 100 < required && extra < 1000) {
+            extra++;
+        }
+
+        result.innerText =
+            "⚠️ Attendance shortage! Attend the next " + extra +
+            " classes continuously to reach " + required + "% attendance.";
+    }
+}
+</script>
+
+</body>
+</html>
